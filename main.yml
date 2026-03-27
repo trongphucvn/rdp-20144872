@@ -1,0 +1,32 @@
+name: Test Windows Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - name: 🧪 Check system info
+        run: |
+          echo "Checking Windows runner..."
+          systeminfo
+
+      - name: 🧪 Check network
+        run: |
+          ping google.com
+
+      - name: 🧪 Test PowerShell
+        run: |
+          Write-Output "PowerShell OK"
+
+      - name: 🧪 Create test file
+        run: |
+          echo Hello > test.txt
+
+      - name: 📦 Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-file
+          path: test.txt
